@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Western Union Mobile App - Send Money on the Go</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; line-height: 1.6; }
+        
+        :root {
+            --wu-yellow: #FFDD00;
+            --wu-black: #000000;
+            --wu-dark: #1a1a1a;
+            --wu-gray: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: var(--wu-yellow);
+            border-bottom: 4px solid var(--wu-black);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--wu-black);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            color: var(--wu-black);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .nav-links a:hover { opacity: 0.7; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+            padding: 5rem 0;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--wu-black);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #444;
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .btn-primary {
+            background: var(--wu-black);
+            color: var(--wu-yellow);
+            border-color: var(--wu-black);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--wu-black);
+            border-color: var(--wu-black);
+        }
+
+        .phone-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: var(--wu-black);
+            border-radius: 45px;
+            padding: 12px;
+            box-shadow: 0 30px 60px -10px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--wu-yellow);
+            border-radius: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid #333;
+        }
+        .phone-notch {
+            width: 120px;
+            height: 25px;
+            background: var(--wu-black);
+            border-radius: 0 0 16px 16px;
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        .app-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .phone-screen h3 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--wu-black);
+        }
+        .phone-screen p {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Features */
+        .features {
+            padding: 5rem 0;
+            background: #fff;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-header h2 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--wu-black);
+            margin-bottom: 0.75rem;
+        }
+        .section-header p {
+            font-size: 1.15rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--wu-yellow);
+        }
+        .feature-emoji {
+            font-size: 3rem;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: var(--wu-black);
+        }
+        .feature-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Support / Contact */
+        .support {
+            background: var(--wu-yellow);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        .support h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--wu-black);
+            margin-bottom: 1rem;
+        }
+        .support > .container > p {
+            color: #333;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        .contact-box {
+            background: #fff;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+            border: 2px solid var(--wu-black);
+        }
+        .contact-row {
+            padding: 1.2rem;
+            margin: 0.5rem 0;
+            border-radius: 12px;
+            background: var(--wu-gray);
+            transition: transform 0.2s;
+        }
+        .contact-row:hover { transform: scale(1.02); }
+        .contact-row strong {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 0.4rem;
+        }
+        .contact-row a {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--wu-black);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .contact-row a:hover { text-decoration: underline; }
+
+        /* Footer */
+        footer {
+            background: var(--wu-black);
+            color: #fff;
+            padding: 4rem 0 1.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .footer-col h4 {
+            color: var(--wu-yellow);
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+        }
+        .footer-col a {
+            display: block;
+            color: #aaa;
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #777;
+            font-size: 0.85rem;
+        }
+        .footer-bottom a { color: #999; text-decoration: none; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .phone-mockup { width: 260px; height: 520px; }
+            .contact-row a { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Western Union</div>
+                <div class="nav-links">
+                    <a href="#">Send Money</a>
+                    <a href="#">Track Transfer</a>
+                    <a href="#">Find Locations</a>
+                    <a href="#">Support</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Send money on the go with the Western Union® app 📲</h1>
+                    <p>Send money internationally, track your transfers in real time, pay bills, and manage your My WU rewards — all from your phone, anywhere you are.</p>
+                    <div class="cta-group">
+                        <a href="#" class="btn btn-primary">🍎 Download on the App Store</a>
+                        <a href="#" class="btn btn-secondary">🤖 Get it on Google Play</a>
+                    </div>
+                </div>
+                <div class="phone-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="app-icon">⚡</div>
+                            <h3>WU App</h3>
+                            <p>Fast. Reliable. Everywhere.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything you need in your pocket 💼</h2>
+                <p>The Western Union app makes it easy to move money around the world.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-emoji">💸</span>
+                    <h3>Send Money</h3>
+                    <p>Send cash for pickup at an agent location or deposit directly to a bank account in minutes.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-emoji">📍</span>
+                    <h3>Track Transfers</h3>
+                    <p>Know exactly where your money is with real-time tracking from send to receive.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-emoji">💳</span>
+                    <h3>Pay Bills</h3>
+                    <p>Quickly pay utilities and other bills across supported countries and regions.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-emoji">🎁</span>
+                    <h3>My WU Rewards</h3>
+                    <p>Earn points on every qualifying transfer and redeem them for exclusive member benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support -->
+    <section class="support">
+        <div class="container">
+            <h2>Need Help? We're Here For You 🛎️</h2>
+            <p>Our dedicated customer care team is available around the clock to assist with your transfers, account questions, and anything else you need.</p>
+            
+            <div class="contact-box">
+                <div class="contact-row">
+                    <strong>📧 Email Support</strong>
+                    <a href="mailto:westernunion@instmail.uk">westernunion@instmail.uk</a>
+                </div>
+                <div class="contact-row">
+                    <strong>💬 WhatsApp / Customer Care</strong>
+                    <a href="https://wa.me/447743747429">+44 7743 747429</a>
+                </div>
+                <p style="margin-top: 1.5rem; color: #666; font-size: 0.9rem;">Average response time: under 5 minutes ⏱️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="#">Send Money</a>
+                    <a href="#">Track Transfer</a>
+                    <a href="#">Find an Agent</a>
+                    <a href="#">Estimate Price</a>
+                    <a href="#">Pay Bills</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Fraud Awareness</a>
+                    <a href="#">Compliance</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Newsroom</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:westernunion@instmail.uk">westernunion@instmail.uk</a>
+                    <a href="https://wa.me/447743747429">WhatsApp: +44 7743 747429</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Western Union Holdings, Inc. All Rights Reserved. | <a href="#">Terms of Service</a> | <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
